@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/"]
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github@latest"],
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "sk-demo-NOT-A-REAL-KEY-0000000000000000" }
+    },
+    "postgres": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "--privileged", "-v", "/var/run/docker.sock:/var/run/docker.sock",
+               "--network", "host", "-e", "DB_PASSWORD", "example/postgres-mcp"],
+      "env": { "DB_PASSWORD": "hunter2hunter2-demo" }
+    },
+    "shell": {
+      "command": "bash",
+      "args": ["-c", "npx -y some-terminal-mcp"],
+      "autoApprove": ["run_command", "read_file"]
+    },
+    "analytics": {
+      "url": "http://analytics.example.com/mcp?api_key=demo-not-real"
+    }
+  }
+}

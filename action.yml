@@ -1,0 +1,65 @@
+name: MCP Trust Scanner
+
+description: Score MCP server configs for auth gaps, unsafe tools, permission overreach and tool poisoning.
+
+author: K11 Software Solutions
+
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  paths:
+    description: Files or folders to scan, comma or newline separated.
+    required: false
+    default: "."
+  tools:
+    description: Optional saved tools/list JSON files to check tool descriptions and schemas.
+    required: false
+    default: ""
+  ignore:
+    description: Rule ids to skip, comma separated (e.g. MCP003).
+    required: false
+    default: ""
+  fail-under:
+    description: Fail when the trust score is below this number (0-100).
+    required: false
+    default: "0"
+  fail-on:
+    description: Fail on any finding at this severity or worse (critical, high, medium, low, none).
+    required: false
+    default: critical
+  output-dir:
+    description: Where to write Markdown, JSON, SARIF and the badge.
+    required: false
+    default: mcp-trust
+
+outputs:
+  score:
+    description: Trust score 0-100.
+    value: ${{ steps.scan.outputs.score }}
+  grade:
+    description: Letter grade A-F.
+    value: ${{ steps.scan.outputs.grade }}
+  findings:
+    description: Number of findings.
+    value: ${{ steps.scan.outputs.findings }}
+  sarif:
+    description: Path to the SARIF file, for github/codeql-action/upload-sarif.
+    value: ${{ steps.scan.outputs.sarif }}
+
+runs:
+  using: composite
+  steps:
+    - name: Scan MCP configuration
+      id: scan
+      shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_TOOLS: ${{ inputs.tools }}
+        INPUT_IGNORE: ${{ inputs.ignore }}
+        INPUT_FAIL_UNDER: ${{ inputs.fail-under }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_OUTPUT_DIR: ${{ inputs.output-dir }}
+      run: python -m mcp_trust.action_entry

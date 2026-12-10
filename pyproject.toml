@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-trust-scanner"
+version = "0.1.0"
+description = "Trust score for MCP server configurations: auth gaps, unsafe tools, permission overreach, tool poisoning"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "Kavita Jadhav"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+mcp-trust = "mcp_trust.cli:main"
+
+[tool.setuptools]
+packages = ["mcp_trust"]
