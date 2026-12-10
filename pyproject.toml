@@ -13,7 +13,7 @@ authors = [{name = "Kavita Jadhav"}]
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=9.2.0"]
 
 [project.scripts]
 mcp-trust = "mcp_trust.cli:main"
