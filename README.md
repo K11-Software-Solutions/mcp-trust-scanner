@@ -137,6 +137,10 @@ A rule that fires several times on one server counts once. Grades: A â‰¥ 90, B â
 The scanner reads configuration statically. It does not start servers or call tools, so it cannot see what a
 server does at run time; treat a good score as "no known bad patterns", not as proof of safety.
 
+## Documentation
+
+The full [user manual](artifacts/doc/USER_MANUAL.md) covers every command, setting and rule, with recipes and troubleshooting.
+
 ## Development
 
 ```bash
