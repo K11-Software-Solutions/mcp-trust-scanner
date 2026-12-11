@@ -44,7 +44,7 @@ The scanner never starts a server, calls a tool or sends data anywhere. It has n
 Requires Python 3.10 or newer (3.11+ to read Codex `config.toml` files).
 
 ```bash
-pip install git+https://github.com/kavitaj11/mcp-trust-scanner
+pip install git+https://github.com/K11-Software-Solutions/mcp-trust-scanner
 mcp-trust --version
 ```
 
@@ -271,7 +271,7 @@ map to `error`, medium to `warning`, low to `note`, each with a `security-severi
 
 ```yaml
 - id: mcp
-  uses: kavitaj11/mcp-trust-scanner@v0
+  uses: K11-Software-Solutions/mcp-trust-scanner@v0
   with:
     paths: .
     fail-on: high

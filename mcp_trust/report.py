@@ -113,7 +113,7 @@ def to_sarif(r: ScanResult, root: Path | None = None) -> dict[str, Any]:
             "tool": {"driver": {
                 "name": "MCP Trust Scanner",
                 "version": __version__,
-                "informationUri": "https://github.com/kavitaj11/mcp-trust-scanner",
+                "informationUri": "https://github.com/K11-Software-Solutions/mcp-trust-scanner",
                 "rules": [{
                     "id": rid,
                     "name": RULES[rid][1],
